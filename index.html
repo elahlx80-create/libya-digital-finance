@@ -4,227 +4,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101d35">
+<meta name="theme-color" content="#101c32">
 <title>منصة المالية الرقمية الليبية</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root {
-  --navy:#101d35;
-  --navy2:#192c4b;
-  --gold:#c9a45c;
-  --bg:#f3f5f9;
-  --white:#fff;
-  --text:#202b3c;
-  --muted:#788397;
-  --border:#e7eaf0;
-  --green:#16865d;
-  --red:#c64c4c;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:'Cairo',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-button,input,select{font-family:inherit}
+body{margin:0;background:#f3f5f9;font-family:Cairo,sans-serif;color:#17243a}
+button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
-.hidden{display:none!important}
-.topbar{
-  background:var(--navy);
-  color:white;
-  padding:17px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:3px solid var(--gold);
-}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
-  width:43px;height:43px;border:1px solid var(--gold);
-  border-radius:12px;display:grid;place-items:center;
-  color:var(--gold);font-size:23px;font-weight:bold
-}
-.brand h2{font-size:16px;margin:0}
-.brand small{color:#c5cbd5;font-size:11px}
-.hero{
-  background:linear-gradient(130deg,var(--navy),#243e62);
-  color:white;padding:50px 7% 65px;
-}
-.hero h1{font-size:30px;margin:0 0 12px}
-.hero p{color:#d2d9e4;max-width:650px;line-height:2}
-.gold-line{width:65px;height:4px;background:var(--gold);border-radius:5px}
-.container{max-width:1150px;margin:-28px auto 50px;padding:0 18px}
-.panel{
-  background:white;border:1px solid var(--border);
-  border-radius:17px;padding:25px;margin-bottom:20px;
-  box-shadow:0 8px 25px #162b4710
-}
-.login-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.login-card{
-  border:1px solid var(--border);border-radius:15px;
-  padding:22px;background:#fff
-}
-.login-card h3{margin:0 0 7px;font-size:18px}
-.login-card p{color:var(--muted);font-size:13px;line-height:1.9}
-input,select{
-  width:100%;padding:12px 14px;border:1px solid #dce1e9;
-  border-radius:9px;background:white;margin:7px 0 12px;
-  outline:none;font-size:14px
-}
+:root{--navy:#101c32;--gold:#c5a15b;--light:#f3f5f9}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{background:white;padding:35px;border-radius:22px;width:min(430px,100%);box-shadow:0 15px 50px #14213a15}
+.logo{width:65px;height:65px;border-radius:18px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:28px;margin:auto}
+h1,h2,h3,p{margin-top:0}
+.login h2{text-align:center;margin-top:18px}
+.muted{color:#8190a4;font-size:13px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce2eb;border-radius:10px;background:white;margin:7px 0 14px;outline:none}
 input:focus,select:focus{border-color:var(--gold)}
-.btn{
-  border:0;border-radius:9px;padding:12px 18px;
-  background:var(--navy);color:white;font-weight:700;
-  width:100%;font-size:14px
-}
-.btn.gold{background:var(--gold);color:#18243a}
-.btn.secondary{background:#edf0f5;color:var(--navy)}
-.btn.danger{background:#fae9e9;color:var(--red)}
-.message{font-size:13px;margin-top:10px;line-height:1.8}
-.notice{padding:12px;border-radius:9px;background:#f8f5ed;color:#715b31;font-size:12px;line-height:1.8}
-.dashboard{display:grid;grid-template-columns:245px 1fr;gap:18px}
-.sidebar{background:var(--navy);color:white;border-radius:15px;padding:17px;height:max-content}
-.sidebar h3{color:var(--gold);font-size:15px;padding:0 9px}
-.navbtn{
-  display:block;width:100%;border:0;background:transparent;
-  color:#d8deea;text-align:right;padding:11px 12px;
-  border-radius:8px;margin:3px 0;font-size:13px
-}
-.navbtn.active,.navbtn:hover{background:#ffffff17;color:var(--gold)}
-.content{min-width:0}
-.content-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
-.stat{padding:18px;border:1px solid var(--border);border-radius:12px;background:#fff}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font-size:23px;color:var(--navy);margin-top:7px}
+.btn{border:0;border-radius:10px;padding:12px 18px;background:var(--navy);color:white;font-weight:700}
+.btn.gold{background:var(--gold);color:#17243a}
+.btn.red{background:#b83c48}
+.btn.small{padding:7px 12px;font-size:12px}
+.hidden{display:none!important}
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--navy);color:white;padding:22px 15px;flex-shrink:0}
+.brand{padding:10px 12px 25px;border-bottom:1px solid #ffffff18;margin-bottom:18px}
+.brand strong{color:var(--gold);font-size:17px}
+.brand small{display:block;color:#aeb8c8;margin-top:5px}
+.nav button{width:100%;display:flex;justify-content:space-between;text-align:right;border:0;background:transparent;color:#d1d8e3;padding:12px;border-radius:10px;margin:3px 0}
+.nav button.active,.nav button:hover{background:#ffffff13;color:var(--gold)}
+.main{flex:1;min-width:0}
+.topbar{background:white;padding:17px 25px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #14213a08}
+.content{padding:25px;max-width:1400px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:25px}
+.stat,.panel{background:white;border-radius:15px;padding:20px;box-shadow:0 3px 15px #14213a08}
+.stat span{color:#8793a5;font-size:13px}
+.stat strong{display:block;font-size:27px;margin-top:8px;color:var(--navy)}
+.panel{margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:500px;font-size:13px}
-th,td{padding:13px;text-align:right;border-bottom:1px solid var(--border)}
-th{background:#f6f7fa;color:#526078}
-.section-title{font-size:18px;margin:0}
-.footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
-@media(max-width:760px){
- .login-grid{grid-template-columns:1fr}
- .dashboard{grid-template-columns:1fr}
- .sidebar{display:flex;overflow:auto;gap:5px;align-items:center}
- .sidebar h3{display:none}
- .navbtn{white-space:nowrap;width:auto}
- .stats{grid-template-columns:repeat(2,1fr)}
- .hero{padding:35px 6% 55px}
- .hero h1{font-size:23px}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{padding:13px;text-align:right;border-bottom:1px solid #edf0f4;font-size:13px}
+th{color:#78869a;background:#fafbfd}
+.actions{display:flex;gap:6px}
+.status{color:#16845a;background:#e7f6ef;border-radius:20px;padding:4px 10px;font-size:11px}
+.message{padding:12px;border-radius:10px;margin:10px 0;font-size:13px}
+.error{background:#fff0f0;color:#b42332}
+.success{background:#eaf8f0;color:#16784e}
+.grid-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mobile-menu{display:none}
+@media(max-width:850px){
+ .sidebar{width:75px;padding:15px 8px}
+ .brand strong,.brand small,.nav .nav-text{display:none}
+ .nav button{justify-content:center;font-size:20px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .content{padding:15px}
+}
+@media(max-width:520px){
+ .sidebar{width:60px}
+ .cards{gap:9px}
+ .stat{padding:13px}
+ .stat strong{font-size:21px}
+ .topbar{padding:13px}
+ .grid-form{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
-<header class="topbar">
- <div class="brand">
+<section id="loginScreen" class="login">
+ <div class="login-card">
   <div class="logo">ل</div>
-  <div>
-   <h2>منصة المالية الرقمية الليبية</h2>
-   <small>الخدمات المالية والإدارية الرقمية</small>
+  <h2>منصة المالية الرقمية الليبية</h2>
+  <p class="muted" style="text-align:center">بوابة الإدارة المركزية</p>
+
+  <div id="loginMessage"></div>
+
+  <div id="emailStep">
+   <label>البريد الإلكتروني للمدير</label>
+   <input id="email" type="email" placeholder="البريد الإلكتروني">
+   <button class="btn gold" style="width:100%" onclick="sendCode()">إرسال رمز الدخول</button>
+  </div>
+
+  <div id="otpStep" class="hidden">
+   <label>رمز التحقق المرسل إلى بريدك</label>
+   <input id="otp" inputmode="numeric" maxlength="8" placeholder="رمز التحقق">
+   <button class="btn gold" style="width:100%" onclick="verifyCode()">تأكيد الدخول</button>
+   <button class="btn" style="width:100%;margin-top:10px" onclick="backToEmail()">رجوع</button>
   </div>
  </div>
- <div style="color:var(--gold);font-size:12px">LIBYA DIGITAL FINANCE</div>
-</header>
-
-<section class="hero">
- <div class="gold-line"></div>
- <h1>مرحباً بك في منصة المالية الرقمية</h1>
- <p>بوابتك الرقمية الموحدة لمتابعة الخدمات المالية والإدارية، والاستعلام عن المرتبات والإفراجات والعلاوات والطلبات بكل سهولة.</p>
 </section>
 
-<main class="container">
- <section id="loginScreen" class="panel">
-  <h2 style="margin-top:0">تسجيل الدخول</h2>
-  <p style="color:var(--muted);font-size:13px">اختر نوع الحساب لإكمال عملية الدخول.</p>
-  <div class="login-grid">
-   <div class="login-card">
-    <h3>دخول المواطن</h3>
-    <p>استخدم بريدك الإلكتروني لاستلام رمز تحقق لمرة واحدة.</p>
-    <input id="citizenEmail" type="email" placeholder="البريد الإلكتروني">
-    <button class="btn" onclick="sendOTP('citizen')">إرسال رمز التحقق</button>
-   </div>
-   <div class="login-card">
-    <h3>دخول المدير العام</h3>
-    <p>دخول مخصص للحسابات التي تحمل صلاحية المدير العام المعتمدة.</p>
-    <input id="adminEmail" type="email" placeholder="البريد الإلكتروني للمدير">
-    <button class="btn gold" onclick="sendOTP('admin')">التحقق والدخول</button>
-   </div>
-  </div>
-  <div id="otpArea" class="login-card hidden" style="margin-top:18px">
-   <h3>تأكيد رمز الدخول</h3>
-   <p>أدخل رمز التحقق المرسل إلى بريدك الإلكتروني.</p>
-   <input id="otpCode" inputmode="numeric" placeholder="رمز التحقق">
-   <button class="btn" onclick="verifyOTP()">تأكيد الدخول</button>
-  </div>
-  <div id="loginMessage" class="message"></div>
-  <div class="notice" style="margin-top:18px">
-   يتم التحقق من صلاحيات الحساب من قاعدة البيانات. لا تستخدم رموز مدير ثابتة أو مشتركة.
-  </div>
- </section>
+<section id="appScreen" class="app hidden">
 
- <section id="dashboardScreen" class="dashboard hidden">
-  <aside class="sidebar">
-   <h3>القائمة الرئيسية</h3>
-   <button class="navbtn active" onclick="showSection('overview',this)">الرئيسية</button>
-   <button class="navbtn" onclick="showSection('ministries',this)">الوزارات</button>
-   <button class="navbtn" onclick="showSection('organizations',this)">المؤسسات</button>
-   <button class="navbtn" onclick="showSection('employees',this)">الموظفون</button>
-   <button class="navbtn" onclick="showSection('salary_records',this)">المرتبات</button>
-   <button class="navbtn" onclick="showSection('allowances',this)">العلاوات</button>
-   <button class="navbtn" onclick="showSection('releases',this)">الإفراجات</button>
-   <button class="navbtn" onclick="showSection('attendance_records',this)">الحضور</button>
-   <button class="navbtn" onclick="showSection('promotions',this)">الترقيات</button>
-   <button class="navbtn" onclick="showSection('citizen_requests',this)">طلبات المواطنين</button>
-   <button class="navbtn" onclick="logout()">تسجيل الخروج</button>
-  </aside>
+ <aside class="sidebar">
+  <div class="brand">
+   <strong>المالية الرقمية</strong>
+   <small>الإدارة المركزية</small>
+  </div>
+
+  <nav class="nav">
+   <button class="active" data-page="home" onclick="navigate('home',this)">🏠 <span class="nav-text">الرئيسية</span></button>
+   <button data-page="ministries" onclick="navigate('ministries',this)">🏛️ <span class="nav-text">الوزارات</span></button>
+   <button data-page="organizations" onclick="navigate('organizations',this)">🏢 <span class="nav-text">المؤسسات</span></button>
+   <button data-page="employees" onclick="navigate('employees',this)">👥 <span class="nav-text">الموظفون</span></button>
+   <button data-page="finance" onclick="navigate('finance',this)">💰 <span class="nav-text">المالية</span></button>
+   <button data-page="requests" onclick="navigate('requests',this)">📨 <span class="nav-text">الطلبات</span></button>
+   <button data-page="users" onclick="navigate('users',this)">🔐 <span class="nav-text">المستخدمون والصلاحيات</span></button>
+   <button data-page="settings" onclick="navigate('settings',this)">⚙️ <span class="nav-text">الإعدادات</span></button>
+  </nav>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div>
+    <strong id="pageTitle">الرئيسية</strong>
+    <div class="muted" id="adminEmail"></div>
+   </div>
+   <button class="btn red small" onclick="logout()">تسجيل الخروج</button>
+  </header>
 
   <div class="content">
-   <div class="panel">
-    <div class="content-head">
-     <div>
-      <h2 class="section-title" id="sectionTitle">لوحة التحكم</h2>
-      <small id="userLabel" style="color:var(--muted)"></small>
-     </div>
-     <button class="btn secondary" style="width:auto" onclick="loadCurrentSection()">تحديث البيانات</button>
-    </div>
-   </div>
-   <div id="overview">
-    <div class="stats">
-     <div class="stat"><small>الوزارات</small><strong id="countMinistries">—</strong></div>
-     <div class="stat"><small>المؤسسات</small><strong id="countOrganizations">—</strong></div>
-     <div class="stat"><small>الموظفون</small><strong id="countEmployees">—</strong></div>
-     <div class="stat"><small>طلبات المواطنين</small><strong id="countRequests">—</strong></div>
-    </div>
-    <div class="panel">
-     <h3>مرحباً بك في لوحة المنصة</h3>
-     <p style="color:var(--muted);font-size:13px;line-height:2">
-      يمكنك استخدام القائمة للوصول إلى الأقسام المتاحة وفق صلاحيات حسابك.
-      تظهر البيانات حسب سياسات الوصول المفعلة في قاعدة البيانات.
-     </p>
-    </div>
-   </div>
-   <div id="dataSection" class="panel hidden">
-    <div class="content-head">
-     <h3 id="tableTitle" class="section-title"></h3>
-     <button class="btn gold" style="width:auto" onclick="addRecord()">إضافة سجل</button>
-    </div>
-    <div id="dataMessage" class="message"></div>
-    <div class="table-wrap" style="margin-top:15px">
-     <table>
-      <thead id="tableHead"></thead>
-      <tbody id="tableBody"></tbody>
-     </table>
-    </div>
-   </div>
+   <div id="pageContent"></div>
+   <div id="globalMessage"></div>
   </div>
- </section>
-</main>
-
-<footer class="footer">منصة المالية الرقمية الليبية © 2026</footer>
+ </main>
+</section>
 
 <script>
 const SUPABASE_URL = "https://bqnudtzhfdbbellipwwe.supabase.co";
@@ -233,153 +141,372 @@ const SUPABASE_KEY = "sb_publishable_RugrHfzDRYaorY7mK7NrLQ_IAwhc2Lg";
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser = null;
-let currentRole = null;
-let loginMode = null;
-let currentTable = "ministries";
+let ministriesCache = [];
 
-const tableNames = {
- ministries:"الوزارات",
- organizations:"المؤسسات",
- employees:"الموظفون",
- salary_records:"المرتبات",
- allowances:"العلاوات",
- releases:"الإفراجات",
- attendance_records:"الحضور",
- promotions:"الترقيات",
- citizen_requests:"طلبات المواطنين"
-};
-
-function message(id,text,error=false){
- const el=document.getElementById(id);
- el.textContent=text;
- el.style.color=error?"#c64c4c":"#16865d";
+function msg(text,type="error",target="loginMessage"){
+ const el=document.getElementById(target);
+ el.innerHTML=`<div class="message ${type}">${escapeHTML(text)}</div>`;
 }
-
-async function sendOTP(mode){
- const email=document.getElementById(mode==="admin"?"adminEmail":"citizenEmail").value.trim();
- if(!email){message("loginMessage","أدخل البريد الإلكتروني أولاً",true);return;}
- loginMode=mode;
- message("loginMessage","جارٍ إرسال رمز التحقق...");
- const {error}=await db.auth.signInWithOtp({
-  email,
-  options:{shouldCreateUser:mode==="citizen"}
- });
- if(error){message("loginMessage","تعذر إرسال الرمز: "+error.message,true);return;}
- document.getElementById("otpArea").classList.remove("hidden");
- message("loginMessage","تم إرسال الرمز. تحقق من بريدك الإلكتروني.");
+function clearMsg(target="loginMessage"){
+ document.getElementById(target).innerHTML="";
 }
-
-async function verifyOTP(){
- const email=document.getElementById(loginMode==="admin"?"adminEmail":"citizenEmail").value.trim();
- const token=document.getElementById("otpCode").value.trim();
- if(!token){message("loginMessage","أدخل رمز التحقق",true);return;}
- const {data,error}=await db.auth.verifyOtp({
-  email,token,type:"email"
- });
- if(error){message("loginMessage","رمز التحقق غير صحيح أو انتهت صلاحيته",true);return;}
- currentUser=data.user;
- await checkRole();
-}
-
-async function checkRole(){
- const {data,error}=await db.from("user_roles")
-  .select("role")
-  .eq("user_id",currentUser.id);
- if(error){
-  message("loginMessage","تعذر التحقق من صلاحيات الحساب: "+error.message,true);
-  await db.auth.signOut();return;
- }
- const roles=(data||[]).map(x=>x.role);
- if(loginMode==="admin"&&!roles.includes("super_admin")){
-  message("loginMessage","هذا الحساب لا يملك صلاحية المدير العام",true);
-  await db.auth.signOut();return;
- }
- currentRole=roles.includes("super_admin")?"super_admin":"citizen";
- document.getElementById("loginScreen").classList.add("hidden");
- document.getElementById("dashboardScreen").classList.remove("hidden");
- document.getElementById("userLabel").textContent=currentUser.email+" — "+(currentRole==="super_admin"?"المدير العام":"مواطن");
- await loadStats();
-}
-
-async function loadStats(){
- const items=[
-  ["ministries","countMinistries"],
-  ["organizations","countOrganizations"],
-  ["employees","countEmployees"],
-  ["citizen_requests","countRequests"]
- ];
- for(const [table,id] of items){
-  const {count,error}=await db.from(table).select("*",{count:"exact",head:true});
-  document.getElementById(id).textContent=error?"—":count;
- }
-}
-
-function showSection(section,button){
- document.getElementById("overview").classList.add("hidden");
- document.getElementById("dataSection").classList.remove("hidden");
- document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));
- if(button)button.classList.add("active");
- currentTable=section;
- document.getElementById("sectionTitle").textContent=tableNames[section]||"القسم";
- document.getElementById("tableTitle").textContent=tableNames[section]||"البيانات";
- loadCurrentSection();
-}
-
-async function loadCurrentSection(){
- const {data,error}=await db.from(currentTable).select("*").limit(50);
- const head=document.getElementById("tableHead");
- const body=document.getElementById("tableBody");
- head.innerHTML="";body.innerHTML="";
- if(error){
-  message("dataMessage","تعذر تحميل البيانات: "+error.message,true);
-  return;
- }
- message("dataMessage","عدد السجلات المعروضة: "+data.length);
- if(!data.length){
-  body.innerHTML='<tr><td colspan="5">لا توجد سجلات متاحة حالياً</td></tr>';
-  return;
- }
- const keys=Object.keys(data[0]).slice(0,6);
- head.innerHTML="<tr>"+keys.map(k=>"<th>"+escapeHTML(k)+"</th>").join("")+"</tr>";
- body.innerHTML=data.map(row=>"<tr>"+keys.map(k=>"<td>"+escapeHTML(row[k])+"</td>").join("")+"</tr>").join("");
-}
-
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-async function addRecord(){
- if(currentRole!=="super_admin"){
-  message("dataMessage","الإضافة غير متاحة لهذا الحساب.",true);return;
+async function sendCode(){
+ clearMsg();
+ const email=document.getElementById("email").value.trim();
+ if(!email){msg("أدخل البريد الإلكتروني");return}
+ const {error}=await db.auth.signInWithOtp({
+  email,
+  options:{shouldCreateUser:false}
+ });
+ if(error){msg(error.message);return}
+ document.getElementById("emailStep").classList.add("hidden");
+ document.getElementById("otpStep").classList.remove("hidden");
+ msg("تم إرسال رمز التحقق إلى بريدك","success");
+}
+
+function backToEmail(){
+ document.getElementById("emailStep").classList.remove("hidden");
+ document.getElementById("otpStep").classList.add("hidden");
+ clearMsg();
+}
+
+async function verifyCode(){
+ clearMsg();
+ const email=document.getElementById("email").value.trim();
+ const token=document.getElementById("otp").value.trim();
+
+ if(!token){msg("أدخل رمز التحقق");return}
+
+ const {data,error}=await db.auth.verifyOtp({
+  email,token,type:"email"
+ });
+
+ if(error){msg("تعذر التحقق: "+error.message);return}
+
+ const user=data.user;
+ if(!user){
+  msg("تعذر قراءة بيانات الحساب");
+  await db.auth.signOut();
+  return;
  }
- const name=prompt("أدخل الاسم أو الوصف للسجل الجديد:");
- if(!name||!name.trim())return;
- let record={name:name.trim()};
- const {error}=await db.from(currentTable).insert(record);
- if(error){
-  message("dataMessage","تعذر الحفظ: "+error.message,true);return;
+
+ const {data:roleData,error:roleError}=await db
+  .from("user_roles")
+  .select("role")
+  .eq("user_id",user.id)
+  .eq("role","super_admin")
+  .maybeSingle();
+
+ if(roleError || !roleData){
+  await db.auth.signOut();
+  msg("هذا الحساب لا يملك صلاحية المدير العام");
+  return;
  }
- message("dataMessage","تم إرسال السجل للحفظ.");
- await loadCurrentSection();
- await loadStats();
+
+ currentUser=user;
+ showApp();
+}
+
+async function restoreSession(){
+ const {data}=await db.auth.getSession();
+ if(!data.session)return;
+
+ const user=data.session.user;
+ const {data:roleData}=await db.from("user_roles")
+  .select("role").eq("user_id",user.id)
+  .eq("role","super_admin").maybeSingle();
+
+ if(roleData){
+  currentUser=user;
+  showApp();
+ }
+}
+
+function showApp(){
+ document.getElementById("loginScreen").classList.add("hidden");
+ document.getElementById("appScreen").classList.remove("hidden");
+ document.getElementById("adminEmail").textContent=currentUser.email||"";
+ navigate("home");
 }
 
 async function logout(){
  await db.auth.signOut();
- currentUser=null;currentRole=null;
- document.getElementById("dashboardScreen").classList.add("hidden");
- document.getElementById("loginScreen").classList.remove("hidden");
- document.getElementById("otpArea").classList.add("hidden");
- message("loginMessage","تم تسجيل الخروج.");
+ currentUser=null;
+ location.reload();
 }
 
-db.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_OUT"){
-  currentUser=null;
+const pageNames={
+ home:"الرئيسية",
+ ministries:"إدارة الوزارات",
+ organizations:"إدارة المؤسسات",
+ employees:"إدارة الموظفين",
+ finance:"الإدارة المالية",
+ requests:"طلبات المواطنين",
+ users:"المستخدمون والصلاحيات",
+ settings:"إعدادات المنظومة"
+};
+
+function navigate(page,button){
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else{
+  const b=document.querySelector(`[data-page="${page}"]`);
+  if(b)b.classList.add("active");
  }
-});
+ document.getElementById("pageTitle").textContent=pageNames[page];
+ clearMsg("globalMessage");
+
+ if(page==="home")loadHome();
+ else if(page==="ministries")loadMinistries();
+ else if(page==="organizations")loadOrganizations();
+ else if(page==="employees")placeholder("إدارة الموظفين","إضافة وتعديل وربط الموظفين بحساباتهم.");
+ else if(page==="finance")placeholder("الإدارة المالية","إدارة الرواتب والعلاوات والإفراجات.");
+ else if(page==="requests")placeholder("طلبات المواطنين","متابعة الطلبات والرد عليها.");
+ else if(page==="users")placeholder("المستخدمون والصلاحيات","سيتم ربط إنشاء الحسابات وتعيين الأدوار بخدمة خادمية آمنة.");
+ else if(page==="settings")placeholder("إعدادات المنظومة","إعدادات النظام العامة.");
+}
+
+function placeholder(title,description){
+ document.getElementById("pageContent").innerHTML=`
+ <div class="panel">
+ <h2>${escapeHTML(title)}</h2>
+ <p class="muted">${escapeHTML(description)}</p>
+ <p>هذا القسم ضمن مراحل التطوير القادمة.</p>
+ </div>`;
+}
+
+async function countRows(table){
+ const {count,error}=await db.from(table).select("*",{count:"exact",head:true});
+ if(error)throw error;
+ return count||0;
+}
+
+async function loadHome(){
+ const el=document.getElementById("pageContent");
+ el.innerHTML="<p>جارٍ تحميل الإحصائيات...</p>";
+
+ try{
+  const tables=["ministries","organizations","employees","citizen_requests"];
+  const counts=await Promise.all(tables.map(countRows));
+  const labels=["الوزارات","المؤسسات","الموظفون","طلبات المواطنين"];
+
+  el.innerHTML=`
+   <h2>مرحباً بك في الإدارة المركزية</h2>
+   <p class="muted">لوحة متابعة منصة المالية الرقمية الليبية</p>
+   <div class="cards">
+    ${labels.map((x,i)=>`
+     <div class="stat">
+      <span>${x}</span>
+      <strong>${counts[i]}</strong>
+     </div>`).join("")}
+   </div>
+   <div class="panel">
+    <h3>مركز الإدارة</h3>
+    <p class="muted">اختر أحد الأقسام من القائمة لإدارة بيانات المنظومة.</p>
+   </div>`;
+ }catch(e){
+  el.innerHTML=`<div class="message error">تعذر تحميل الإحصائيات: ${escapeHTML(e.message)}</div>`;
+ }
+}
+
+async function loadMinistries(){
+ const el=document.getElementById("pageContent");
+ el.innerHTML="<p>جارٍ تحميل الوزارات...</p>";
+
+ const {data,error}=await db.from("ministries")
+  .select("*").order("created_at",{ascending:false});
+
+ if(error){
+  el.innerHTML=`<div class="message error">${escapeHTML(error.message)}</div>`;
+  return;
+ }
+
+ ministriesCache=data||[];
+ renderMinistries();
+}
+
+function renderMinistries(){
+ const el=document.getElementById("pageContent");
+ el.innerHTML=`
+ <div class="panel">
+  <div class="panel-head">
+   <div><h2>الوزارات</h2><p class="muted">إضافة وإدارة الوزارات الحكومية</p></div>
+   <button class="btn gold" onclick="showMinistryForm()">+ إضافة وزارة</button>
+  </div>
+  <div id="ministryForm"></div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>اسم الوزارة</th><th>الرمز</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+    <tbody>
+     ${ministriesCache.map(m=>`
+      <tr>
+       <td>${escapeHTML(m.name)}</td>
+       <td>${escapeHTML(m.code||"—")}</td>
+       <td><span class="status">${m.is_active===false?"معطلة":"نشطة"}</span></td>
+       <td><div class="actions">
+        <button class="btn small" onclick="editMinistry('${m.id}')">تعديل</button>
+        <button class="btn red small" onclick="toggleMinistry('${m.id}',${m.is_active!==false})">${m.is_active===false?"تفعيل":"تعطيل"}</button>
+       </div></td>
+      </tr>`).join("")||'<tr><td colspan="4">لا توجد وزارات بعد</td></tr>'}
+    </tbody>
+   </table>
+  </div>
+ </div>`;
+}
+
+function showMinistryForm(item=null){
+ const f=document.getElementById("ministryForm");
+ f.innerHTML=`
+ <div class="panel" style="background:#f8f9fc">
+  <h3>${item?"تعديل الوزارة":"إضافة وزارة جديدة"}</h3>
+  <label>اسم الوزارة</label>
+  <input id="mName" value="${escapeHTML(item?.name||"")}" placeholder="اسم الوزارة">
+  <label>رمز الوزارة</label>
+  <input id="mCode" value="${escapeHTML(item?.code||"")}" placeholder="رمز اختياري">
+  <label>الوصف</label>
+  <textarea id="mDesc" placeholder="وصف الوزارة">${escapeHTML(item?.description||"")}</textarea>
+  <button class="btn gold" onclick="saveMinistry('${item?.id||""}')">حفظ</button>
+  <button class="btn" onclick="document.getElementById('ministryForm').innerHTML=''">إلغاء</button>
+ </div>`;
+}
+
+function editMinistry(id){
+ const item=ministriesCache.find(x=>x.id===id);
+ if(item)showMinistryForm(item);
+}
+
+async function saveMinistry(id){
+ const name=document.getElementById("mName").value.trim();
+ if(!name){alert("أدخل اسم الوزارة");return}
+
+ const payload={
+  name,
+  code:document.getElementById("mCode").value.trim()||null,
+  description:document.getElementById("mDesc").value.trim()||null
+ };
+
+ const query=id
+  ?db.from("ministries").update(payload).eq("id",id)
+  :db.from("ministries").insert(payload);
+
+ const {error}=await query;
+ if(error){alert("تعذر الحفظ: "+error.message);return}
+ await loadMinistries();
+}
+
+async function toggleMinistry(id,current){
+ const action=current?"تعطيل":"تفعيل";
+ if(!confirm(`هل تريد ${action} هذه الوزارة؟`))return;
+
+ const {error}=await db.from("ministries")
+  .update({is_active:!current}).eq("id",id);
+
+ if(error){alert(error.message);return}
+ loadMinistries();
+}
+
+async function loadOrganizations(){
+ const el=document.getElementById("pageContent");
+ el.innerHTML="<p>جارٍ تحميل المؤسسات...</p>";
+
+ const [{data:orgs,error},{data:mins,error:me}] = await Promise.all([
+  db.from("organizations").select("*, ministries(name)").order("created_at",{ascending:false}),
+  db.from("ministries").select("id,name").order("name")
+ ]);
+
+ if(error||me){
+  el.innerHTML=`<div class="message error">${escapeHTML((error||me).message)}</div>`;
+  return;
+ }
+
+ el.innerHTML=`
+ <div class="panel">
+  <div class="panel-head">
+   <div><h2>المؤسسات</h2><p class="muted">ربط المؤسسات بالوزارات</p></div>
+   <button class="btn gold" onclick="showOrganizationForm()">+ إضافة مؤسسة</button>
+  </div>
+  <div id="organizationForm"></div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>المؤسسة</th><th>الوزارة</th><th>الرمز</th><th>الحالة</th><th>الإجراء</th></tr></thead>
+    <tbody>
+    ${(orgs||[]).map(o=>`
+     <tr>
+      <td>${escapeHTML(o.name)}</td>
+      <td>${escapeHTML(o.ministries?.name||"غير محددة")}</td>
+      <td>${escapeHTML(o.code||"—")}</td>
+      <td>${o.is_active===false?"معطلة":"نشطة"}</td>
+      <td><button class="btn small" onclick='editOrganization(${JSON.stringify(o).replace(/'/g,"&#39;")},${JSON.stringify(mins||[])})'>تعديل</button></td>
+     </tr>`).join("")||'<tr><td colspan="5">لا توجد مؤسسات بعد</td></tr>'}
+    </tbody>
+   </table>
+  </div>
+ </div>`;
+
+ window.availableMinistries=mins||[];
+ window.currentOrganizations=orgs||[];
+}
+
+function showOrganizationForm(item=null){
+ const mins=window.availableMinistries||[];
+ const f=document.getElementById("organizationForm");
+ f.innerHTML=`
+ <div class="panel" style="background:#f8f9fc">
+  <h3>${item?"تعديل المؤسسة":"إضافة مؤسسة جديدة"}</h3>
+  <label>اسم المؤسسة</label>
+  <input id="oName" value="${escapeHTML(item?.name||"")}" placeholder="اسم المؤسسة">
+  <label>الوزارة التابعة لها</label>
+  <select id="oMinistry">
+   <option value="">اختر الوزارة</option>
+   ${mins.map(m=>`<option value="${m.id}" ${item?.ministry_id===m.id?"selected":""}>${escapeHTML(m.name)}</option>`).join("")}
+  </select>
+  <label>الرمز</label>
+  <input id="oCode" value="${escapeHTML(item?.code||"")}" placeholder="رمز المؤسسة">
+  <label>العنوان</label>
+  <input id="oAddress" value="${escapeHTML(item?.address||"")}" placeholder="العنوان">
+  <label>الهاتف</label>
+  <input id="oPhone" value="${escapeHTML(item?.phone||"")}" placeholder="الهاتف">
+  <label>البريد الإلكتروني</label>
+  <input id="oEmail" value="${escapeHTML(item?.email||"")}" placeholder="البريد الإلكتروني">
+  <button class="btn gold" onclick="saveOrganization('${item?.id||""}')">حفظ</button>
+  <button class="btn" onclick="document.getElementById('organizationForm').innerHTML=''">إلغاء</button>
+ </div>`;
+}
+
+function editOrganization(item,mins){
+ window.availableMinistries=mins;
+ showOrganizationForm(item);
+}
+
+async function saveOrganization(id){
+ const name=document.getElementById("oName").value.trim();
+ const ministry_id=document.getElementById("oMinistry").value;
+ if(!name||!ministry_id){alert("أدخل اسم المؤسسة واختر الوزارة");return}
+
+ const payload={
+  name,ministry_id,
+  code:document.getElementById("oCode").value.trim()||null,
+  address:document.getElementById("oAddress").value.trim()||null,
+  phone:document.getElementById("oPhone").value.trim()||null,
+  email:document.getElementById("oEmail").value.trim()||null
+ };
+
+ const query=id
+  ?db.from("organizations").update(payload).eq("id",id)
+  :db.from("organizations").insert(payload);
+
+ const {error}=await query;
+ if(error){alert("تعذر الحفظ: "+error.message);return}
+ loadOrganizations();
+}
+
+restoreSession();
 </script>
 </body>
 </html>
