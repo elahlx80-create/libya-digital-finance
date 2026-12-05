@@ -54,7 +54,6 @@ th{color:#78869a;background:#fafbfd}
 .error{background:#fff0f0;color:#b42332}
 .success{background:#eaf8f0;color:#16784e}
 .grid-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.mobile-menu{display:none}
 @media(max-width:850px){
  .sidebar{width:75px;padding:15px 8px}
  .brand strong,.brand small,.nav .nav-text{display:none}
@@ -99,13 +98,11 @@ th{color:#78869a;background:#fafbfd}
 </section>
 
 <section id="appScreen" class="app hidden">
-
  <aside class="sidebar">
   <div class="brand">
    <strong>المالية الرقمية</strong>
    <small>الإدارة المركزية</small>
   </div>
-
   <nav class="nav">
    <button class="active" data-page="home" onclick="navigate('home',this)">🏠 <span class="nav-text">الرئيسية</span></button>
    <button data-page="ministries" onclick="navigate('ministries',this)">🏛️ <span class="nav-text">الوزارات</span></button>
@@ -126,7 +123,6 @@ th{color:#78869a;background:#fafbfd}
    </div>
    <button class="btn red small" onclick="logout()">تسجيل الخروج</button>
   </header>
-
   <div class="content">
    <div id="pageContent"></div>
    <div id="globalMessage"></div>
@@ -137,6 +133,7 @@ th{color:#78869a;background:#fafbfd}
 <script>
 const SUPABASE_URL = "https://bqnudtzhfdbbellipwwe.supabase.co";
 const SUPABASE_KEY = "sb_publishable_RugrHfzDRYaorY7mK7NrLQ_IAwhc2Lg";
+const SITE_URL = "https://elahlx80-create.github.io/libya-digital-finance/";
 
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
@@ -156,18 +153,33 @@ function escapeHTML(value){
  }[c]));
 }
 
+/* إرسال رابط الدخول مع تحديد عنوان الرجوع */
 async function sendCode(){
  clearMsg();
+
  const email=document.getElementById("email").value.trim();
- if(!email){msg("أدخل البريد الإلكتروني");return}
+
+ if(!email){
+  msg("أدخل البريد الإلكتروني");
+  return;
+ }
+
  const {error}=await db.auth.signInWithOtp({
-  email,
-  options:{shouldCreateUser:false}
+  email:email,
+  options:{
+   shouldCreateUser:false,
+   emailRedirectTo:SITE_URL
+  }
  });
- if(error){msg(error.message);return}
+
+ if(error){
+  msg("تعذر إرسال رسالة الدخول: "+error.message);
+  return;
+ }
+
  document.getElementById("emailStep").classList.add("hidden");
  document.getElementById("otpStep").classList.remove("hidden");
- msg("تم إرسال رمز التحقق إلى بريدك","success");
+ msg("تم إرسال رسالة الدخول. يمكنك استخدام رمز التحقق إذا ظهر في الرسالة.","success");
 }
 
 function backToEmail(){
@@ -178,18 +190,28 @@ function backToEmail(){
 
 async function verifyCode(){
  clearMsg();
+
  const email=document.getElementById("email").value.trim();
  const token=document.getElementById("otp").value.trim();
 
- if(!token){msg("أدخل رمز التحقق");return}
+ if(!email||!token){
+  msg("أدخل البريد ورمز التحقق");
+  return;
+ }
 
  const {data,error}=await db.auth.verifyOtp({
-  email,token,type:"email"
+  email,
+  token,
+  type:"email"
  });
 
- if(error){msg("تعذر التحقق: "+error.message);return}
+ if(error){
+  msg("تعذر التحقق: "+error.message);
+  return;
+ }
 
  const user=data.user;
+
  if(!user){
   msg("تعذر قراءة بيانات الحساب");
   await db.auth.signOut();
@@ -203,7 +225,61 @@ async function verifyCode(){
   .eq("role","super_admin")
   .maybeSingle();
 
- if(roleError || !roleData){
+ if(roleError||!roleData){
+  await db.auth.signOut();
+  msg("هذا الحساب لا يملك صلاحية المدير العام");
+  return;
+ }
+
+ currentUser=user;
+ showApp();
+}
+
+async function handleEmailLink(){
+ const url=new URL(window.location.href);
+ const code=url.searchParams.get("code");
+
+ if(code){
+  const {data,error}=await db.auth.exchangeCodeForSession(code);
+
+  if(error){
+   msg("تعذر إكمال تسجيل الدخول: "+error.message);
+   return;
+  }
+
+  if(data.user){
+   await checkAdmin(data.user);
+   window.history.replaceState({},document.title,SITE_URL);
+   return;
+  }
+ }
+
+ const hash=window.location.hash;
+
+ if(hash.includes("access_token")){
+  const {data,error}=await db.auth.getSession();
+
+  if(error){
+   msg("تعذر استعادة جلسة الدخول");
+   return;
+  }
+
+  if(data.session?.user){
+   await checkAdmin(data.session.user);
+   window.history.replaceState({},document.title,SITE_URL);
+  }
+ }
+}
+
+async function checkAdmin(user){
+ const {data:roleData,error:roleError}=await db
+  .from("user_roles")
+  .select("role")
+  .eq("user_id",user.id)
+  .eq("role","super_admin")
+  .maybeSingle();
+
+ if(roleError||!roleData){
   await db.auth.signOut();
   msg("هذا الحساب لا يملك صلاحية المدير العام");
   return;
@@ -216,16 +292,7 @@ async function verifyCode(){
 async function restoreSession(){
  const {data}=await db.auth.getSession();
  if(!data.session)return;
-
- const user=data.session.user;
- const {data:roleData}=await db.from("user_roles")
-  .select("role").eq("user_id",user.id)
-  .eq("role","super_admin").maybeSingle();
-
- if(roleData){
-  currentUser=user;
-  showApp();
- }
+ await checkAdmin(data.session.user);
 }
 
 function showApp(){
@@ -268,7 +335,7 @@ function navigate(page,button){
  else if(page==="employees")placeholder("إدارة الموظفين","إضافة وتعديل وربط الموظفين بحساباتهم.");
  else if(page==="finance")placeholder("الإدارة المالية","إدارة الرواتب والعلاوات والإفراجات.");
  else if(page==="requests")placeholder("طلبات المواطنين","متابعة الطلبات والرد عليها.");
- else if(page==="users")placeholder("المستخدمون والصلاحيات","سيتم ربط إنشاء الحسابات وتعيين الأدوار بخدمة خادمية آمنة.");
+ else if(page==="users")placeholder("المستخدمون والصلاحيات","إنشاء الحسابات وتعيين الأدوار يحتاج إلى خدمة خادمية آمنة.");
  else if(page==="settings")placeholder("إعدادات المنظومة","إعدادات النظام العامة.");
 }
 
@@ -425,6 +492,9 @@ async function loadOrganizations(){
   return;
  }
 
+ window.availableMinistries=mins||[];
+ window.currentOrganizations=orgs||[];
+
  el.innerHTML=`
  <div class="panel">
   <div class="panel-head">
@@ -442,15 +512,17 @@ async function loadOrganizations(){
       <td>${escapeHTML(o.ministries?.name||"غير محددة")}</td>
       <td>${escapeHTML(o.code||"—")}</td>
       <td>${o.is_active===false?"معطلة":"نشطة"}</td>
-      <td><button class="btn small" onclick='editOrganization(${JSON.stringify(o).replace(/'/g,"&#39;")},${JSON.stringify(mins||[])})'>تعديل</button></td>
+      <td><button class="btn small" onclick="editOrganizationById('${o.id}')">تعديل</button></td>
      </tr>`).join("")||'<tr><td colspan="5">لا توجد مؤسسات بعد</td></tr>'}
     </tbody>
    </table>
   </div>
  </div>`;
+}
 
- window.availableMinistries=mins||[];
- window.currentOrganizations=orgs||[];
+function editOrganizationById(id){
+ const item=(window.currentOrganizations||[]).find(o=>o.id===id);
+ if(item)showOrganizationForm(item);
 }
 
 function showOrganizationForm(item=null){
@@ -479,18 +551,18 @@ function showOrganizationForm(item=null){
  </div>`;
 }
 
-function editOrganization(item,mins){
- window.availableMinistries=mins;
- showOrganizationForm(item);
-}
-
 async function saveOrganization(id){
  const name=document.getElementById("oName").value.trim();
  const ministry_id=document.getElementById("oMinistry").value;
- if(!name||!ministry_id){alert("أدخل اسم المؤسسة واختر الوزارة");return}
+
+ if(!name||!ministry_id){
+  alert("أدخل اسم المؤسسة واختر الوزارة");
+  return;
+ }
 
  const payload={
-  name,ministry_id,
+  name,
+  ministry_id,
   code:document.getElementById("oCode").value.trim()||null,
   address:document.getElementById("oAddress").value.trim()||null,
   phone:document.getElementById("oPhone").value.trim()||null,
@@ -502,11 +574,25 @@ async function saveOrganization(id){
   :db.from("organizations").insert(payload);
 
  const {error}=await query;
- if(error){alert("تعذر الحفظ: "+error.message);return}
+ if(error){
+  alert("تعذر الحفظ: "+error.message);
+  return;
+ }
+
  loadOrganizations();
 }
 
-restoreSession();
+/* استقبال رابط الدخول ثم استعادة الجلسة */
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_IN"&&session?.user){
+  checkAdmin(session.user);
+ }
+});
+
+(async()=>{
+ await handleEmailLink();
+ await restoreSession();
+})();
 </script>
 </body>
 </html>
